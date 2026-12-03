@@ -1,9 +1,11 @@
 # Follow-Up Distinguishing Witness Matrix
 
-Plan recorded on 2026-12-03. Status: `PROPOSED_NOT_EXECUTED`.
+Plan recorded on 2026-12-03. Initially `PROPOSED_NOT_EXECUTED`; one restricted
+[finite revision instance](research/README.md) now has an offline control.
 This does not change the frozen v0 baseline, the executed v1 pilot, or v2's
 restricted same-snapshot task registry. No additional model calls are authorized
-by this plan. All examples below are proposed synthetic fixtures, not results.
+by this plan. The table describes proposed families; the remaining families and
+all additional model comparisons remain unexecuted.
 
 ## Common Question, Different Obligations
 
@@ -25,6 +27,12 @@ There are two different comparisons:
 The same case may involve both. A common record format does not establish a
 common preservation theorem, and agreement on a finite Q does not establish a
 right congruence for arbitrary future continuations.
+
+Information partitions may refine as tasks are added, while the current
+applicability of historical evidence may shrink after a revision. Historical
+registration and original-scope validity must remain separate from use in a
+new target environment. These are horizontal refinement and vertical transport,
+not a single monotone operation.
 
 ## Proposed Pairs and Distinguishing Tasks
 

@@ -149,4 +149,7 @@ Ordinary CI and installed-package smokes run only offline controls.
 The [follow-up witness matrix](WITNESS_MATRIX.md) separates revision invalidation,
 constraint conflict, history-order sensitivity and cross-branch dependencies.
 It proposes a shared experiment record, not an implemented extension or a common
-semantic theorem. Its new fixtures and model comparisons have not been run.
+semantic theorem. A [source-only finite revision witness](research/README.md)
+now tests one restricted partial transport against full event replay. This is
+separate from the v2 runtime protocol; the other proposed witness families and
+new model comparisons have not been run.
