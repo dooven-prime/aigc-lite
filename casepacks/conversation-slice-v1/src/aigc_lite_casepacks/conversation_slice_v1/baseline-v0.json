@@ -1,0 +1,23 @@
+{
+  "version": "conversation.slice.structural-baseline.v0",
+  "distribution": "aigc-lite-conversation-slice-casepack",
+  "distribution_version": "0.1.0.dev0",
+  "scope": "LOCAL_CONTENT_FREEZE_NOT_A_PUBLIC_RELEASE_OR_SEMANTIC_CERTIFICATE",
+  "newline_policy": "EXACT_BYTES_LF",
+  "reported_structural_test_count": 74,
+  "files": [
+    {"path":"pyproject.toml","bytes":531,"sha256":"fa5e4d8434412ee593d33187d714be3ccabed0247d65d312c19a6a1c28ff4b97"},
+    {"path":"README.md","bytes":11880,"sha256":"43740f07dce5895b9e88098f02edd71c160c425809bf27d5587a83191a039321"},
+    {"path":"smoke_installed.py","bytes":1969,"sha256":"513fdecc7140d1db771766b3c5ad50c8d74e62ca0835404f59488597fc093568"},
+    {"path":"src/aigc_lite_casepacks/conversation_slice_v0/__init__.py","bytes":309,"sha256":"3d1e141bce3b5bd6ae4f42cdeabca086eeb9a612df81db2eeda8108fa9c3cbbc"},
+    {"path":"src/aigc_lite_casepacks/conversation_slice_v0/__main__.py","bytes":4290,"sha256":"a74746137d5195269c424f6422af28d6b6ff98d6e2217de9d63823df8922547a"},
+    {"path":"src/aigc_lite_casepacks/conversation_slice_v0/demo.py","bytes":4384,"sha256":"60e5aa9c9c753461b91ccd73a748878970f9ce8686b7eff153e82db71567d807"},
+    {"path":"src/aigc_lite_casepacks/conversation_slice_v0/engine.py","bytes":11771,"sha256":"6091a0ef83cac09d90fc3a3809bddf5b08b78d94eacc56397cee975d11e855a6"},
+    {"path":"src/aigc_lite_casepacks/conversation_slice_v0/model.py","bytes":12366,"sha256":"7dd4f2fea4c82478b9c3797406c909333718b08f05fa6a8af140671b476c5a61"},
+    {"path":"tests/conftest.py","bytes":852,"sha256":"0c6671c460e2618279e40bc034b14aa92a4bef3bf5486ef6f34216199f7a7f5d"},
+    {"path":"tests/test_cli.py","bytes":1956,"sha256":"29ffe7d857cafb9658d4e30a43f30199ad65e2a7cf905bb8de845de4b79a1599"},
+    {"path":"tests/test_engine.py","bytes":8054,"sha256":"ac58ef9162a13a4b6e92f8d1012b9f47cb6c48d38c0d742edef6160f60d76644"},
+    {"path":"tests/test_hostile_inputs.py","bytes":6591,"sha256":"17650f896c4e3ec20fed8fbf97ecdc829fa4cd385534d6ce9a1bd3ed7a45a43c"}
+  ],
+  "generated_directory_exceptions": ["__pycache__", ".pytest_cache", "build", "dist", "*.egg-info"]
+}

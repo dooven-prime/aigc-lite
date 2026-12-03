@@ -136,6 +136,9 @@ Fernet master key。所有变量、MiniMax 示例和租户配置见
 | [Review Workbench](docs/REVIEW.md) | 版本化审查 Profile、执行完整性规则与 Finding 账本 |
 | [External Enforcement](docs/ENFORCEMENT.md) | 独立 Enforcer Adapter、签名 wire contract、key rotation 与可信边界 |
 | [Conversation Imports](docs/CONVERSATION_IMPORTS.md) | ChatGPT/DeepSeek preview、不可变批次、原始 Artifact 与 candidate-only 搜索 |
+| [Conversation Slice v0](casepacks/conversation-slice-v0/README.md) | 独立离线切片实验：类型化历史、原样后缀、来源映射与有限任务投影检查 |
+| [Conversation Slice Research v1](casepacks/conversation-slice-v1/README.md) | 冻结结构基线；分开审查标注与续接行为，用区分见证修订任务契约 |
+| [Conversation Slice Refinement v2](casepacks/conversation-slice-v2/README.md) | 三标签离线协议、非模型自证的覆盖判定与按需恢复；下一轮模型矩阵尚未执行 |
 | [Math Release Import](docs/MATH_RELEASE_IMPORT.md) | 固定 commit 的数学目录快照、family/manuscript 候选映射与零 silent promotion 边界 |
 | [Math Project 003](docs/MATH_PROJECT_003.md) | 单条 Claim 的源码快照、只读补丁闭包、编译缓存审计与资格边界 |
 | [RIME Consumer Case](docs/RIME_CONSUMER_CASE.md) | 冻结规范下的日志、森林、placed-UFE 有限 witness 重放与不自动晋升边界 |
