@@ -131,6 +131,11 @@ VM，并把镜像、库闭包和网络策略纳入后续 Qualification Profile�
 这里的 dependency closure 表示每个 pinned package checkout 已本地核对，而非零依赖；
 commit/hash 仍不能独立认证远端 Git tree 或签名。
 
+[Incremental Qualification v0](INCREMENTAL_QUALIFICATION_V0.md) 的 Gate 01 合同将数学/语义
+依赖图与构建/验证依赖图分开，并定义 L0–L4 工作等级。独立
+[casepack](../casepacks/math-003-incremental-v0/README.md) 只检查结构身份与工作等级预览，
+不注册新 Profile，也不允许用局部编译、诊断缓存或发行 CI 替代现有资格合同的完整证据。
+
 ## Portable Assurance Bundle
 
 管理员可以把一个 Research Case 只读导出为确定性 ZIP：

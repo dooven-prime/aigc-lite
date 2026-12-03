@@ -10,6 +10,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      AIGC_LITE_SKIP_REAL_LEAN: "1"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,6 +38,24 @@ jobs:
       - run: python -m pytest -q casepacks/external-math-alignment-pilot-001/tests
       - run: python -m ruff check casepacks/external-math-alignment-pilot-001/src casepacks/external-math-alignment-pilot-001/tests
       - run: python -m compileall -q casepacks/external-math-alignment-pilot-001/src
+  math-003-incremental-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ./casepacks/math-003-incremental-v0 pytest ruff
+      - run: python -m pytest -q casepacks/math-003-incremental-v0/tests
+      - run: python -m ruff check casepacks/math-003-incremental-v0/src casepacks/math-003-incremental-v0/tests
+      - run: python -m compileall -q casepacks/math-003-incremental-v0/src
+      - name: Check installed contract without core dependency
+        working-directory: ${{ runner.temp }}
+        run: python -I "${{ github.workspace }}/casepacks/math-003-incremental-v0/smoke_installed.py"
+      - name: Check optimized installed contract
+        working-directory: ${{ runner.temp }}
+        run: python -I -O "${{ github.workspace }}/casepacks/math-003-incremental-v0/smoke_installed.py"
   frontend:
     runs-on: ubuntu-latest
     defaults:

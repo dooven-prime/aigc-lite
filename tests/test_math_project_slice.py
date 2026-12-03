@@ -126,7 +126,7 @@ async def test_replay_never_prebuilds_untrusted_solution(
         calls.append(command)
         if command[-1] == "--version":
             return 0, b"Lean/Lake 4.34.1", b""
-        return comparator_exit, b"Comparator result", b""
+        return comparator_exit, b"Building ComparatorChallenges.QuasiRiemannHypothesis\n", b""
 
     monkeypatch.setattr(math_project_backend, "_run", fake_run)
     backend = MathProjectComparatorBackend(
@@ -154,6 +154,10 @@ async def test_replay_never_prebuilds_untrusted_solution(
     assert result.sandbox_hash == backend._sandbox_policy_hash
     assert result.kernel_exit_code == (0 if comparator_exit == 0 else None)
     assert result.clean_build_exit_code == (0 if comparator_exit == 0 else None)
+    assert result.reported_milestones == (
+        "Building ComparatorChallenges.QuasiRiemannHypothesis",
+    )
+    assert result.elapsed_seconds is not None
 
 
 @pytest.mark.asyncio
@@ -210,14 +214,18 @@ async def test_patched_closure_requires_read_only_mount_before_replay(tmp_path, 
 
 
 @pytest.mark.asyncio
+@pytest.mark.skipif(os.environ.get("AIGC_LITE_SKIP_REAL_LEAN") == "1", reason="real Lean smoke explicitly disabled")
 async def test_compiled_weaker_statement_cannot_be_qualified(tmp_path, monkeypatch) -> None:
     """A real Lean compile may pass while the pinned Comparator check fails."""
 
     executable = os.environ.get("AIGC_LITE_TEST_LEAN_EXE") or shutil.which("lean")
-    if (
-        not executable
-        or subprocess.run((executable, "--version"), capture_output=True, check=False).returncode
-    ):
+    if not executable:
+        pytest.skip("A working Lean toolchain is not installed")
+    try:
+        probe = subprocess.run((executable, "--version"), capture_output=True, check=False, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        pytest.skip("The optional Lean toolchain probe did not complete")
+    if probe.returncode:
         pytest.skip("A working Lean toolchain is not installed")
     lean = LeanKernelVerifierBackend(executable)
     compiled = await lean.verify(
@@ -263,6 +271,14 @@ async def _assert_weak_statement_blocked(tmp_path, monkeypatch) -> None:
         snapshot["snapshot"]["id"],
         backend=_Backend(_observation(kernel_exit=0, comparator_exit=1)),
     )
+    receipt = json.loads(evidence["receipt_artifact"]["content_text"])
+    assert receipt["kernel"]["axioms_permitted"] is None
+    assert receipt["kernel"]["status"] == "undetermined"
+    assert receipt["comparator"]["statement_identity"] == "undetermined"
+    diagnostic = evidence["diagnostic_artifact"]
+    assert diagnostic["metadata"]["role"] == "project_replay_diagnostic"
+    assert receipt["execution_observation"]["diagnostic_artifact_id"] == diagnostic["id"]
+    assert json.loads(diagnostic["content_text"])["qualification_use"] == "forbidden"
     gate = QualificationService(provider).evaluate(context, claim["id"], PROFILE_ID)
     legacy_gate = QualificationService(provider).evaluate(context, claim["id"], "math.formal.v1")
 

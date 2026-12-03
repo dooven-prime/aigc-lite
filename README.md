@@ -138,6 +138,8 @@ Fernet master key。所有变量、MiniMax 示例和租户配置见
 | [Conversation Imports](docs/CONVERSATION_IMPORTS.md) | ChatGPT/DeepSeek preview、不可变批次、原始 Artifact 与 candidate-only 搜索 |
 | [Math Release Import](docs/MATH_RELEASE_IMPORT.md) | 固定 commit 的数学目录快照、family/manuscript 候选映射与零 silent promotion 边界 |
 | [Math Project 003](docs/MATH_PROJECT_003.md) | 单条 Claim 的源码快照、只读补丁闭包、编译缓存审计与资格边界 |
+| [Incremental Qualification v0](docs/INCREMENTAL_QUALIFICATION_V0.md) | 双依赖图与分级合同；Gate 00/01 基线和合同控制，真实缓存生产另行验收 |
+| [Math 003 Bootstrap Runbook](docs/MATH_PROJECT_003_BOOTSTRAP_RUNBOOK_V0.md) | 限时环境恢复决策、独立阶段计时和跨主机 bootstrap 准入条件 |
 | [RIME Consumer Case](docs/RIME_CONSUMER_CASE.md) | 冻结规范下的日志、森林、placed-UFE 有限 witness 重放与不自动晋升边界 |
 | [In-vitro Observation Case](docs/BIO_IN_VITRO_CASE.md) | 已完成体外实验的限定观测、精确重算、资格与未验证边界 |
 | [Configuration](docs/CONFIGURATION.md) | 完整环境变量、模型、租户、MCP 与 formal kernel 配置 |

@@ -8,6 +8,12 @@ The boundary ℜ(s)=7/8 is excluded. The pole at (s=1), and the exact
 relationship between the paper's meromorphic zeta and Mathlib's `riemannZeta`,
 remain explicit subjects of the paper-to-challenge semantic review.
 
+The [proposition correspondence register](MATH_PROJECT_003_PROPOSITION_ALIGNMENT.md)
+keeps this frozen `7/8` target separate from RIME's later `11/12` RTheta
+paper reconstruction. The [external replay handoff](../replay_packages/math-003-zeta-7-8-v1/README.md)
+contains the fixed raw-file hashes and challenge-first procedure; its existence
+is not an external replay result.
+
 ## Frozen inputs
 
 `OpenAIMathCase003Source` has one fixed repository, commit
@@ -91,11 +97,17 @@ python scripts/math_case_003_build_cache.py verify --project CHECKOUT \
 The cache key binds source commit, pinned file set, patched dependency digest,
 binary hashes, and the operator-supplied sandbox policy hash from the separate
 Bubblewrap audit. Verification rehashes every output byte, but does not
-independently reconstruct that policy attestation. This first version audits
+independently reconstruct that policy attestation. This utility audits
 **capture and integrity only**; it does
 not preload `.olean` into qualification replay. Cache validity is not kernel
 validity. A warm-cache acceleration path needs a separate poisoning and
 challenge-first-order audit before influencing qualification.
+
+New captures use `math-project.build-cache.v2`, with an explicit `sidecars`
+inventory (or `null` when absent). Verification also accepts historical v1
+records, both with and without that field, without rewriting their bytes or
+content addresses. Linked output roots, including dangling sidecar links, are
+rejected before capture or integrity verification.
 
 The local `bwrap-v1` profile binds source and tool binaries read-only, hides the
 host home and Windows mounts, starts with an empty environment and network
@@ -198,3 +210,62 @@ A separate 45-second diagnostic cold build reached early challenge compilation,
 timed out as expected, and produced a sealed cache snapshot of 3,303 files.
 The snapshot re-audited successfully; it is neither a Comparator pass nor a
 Qualification Receipt.
+
+On 2026-10-12 a separate local `bwrap-v1` replay used the same frozen commit,
+the audited 23-patch read-only dependency closure, a fresh build-work tree, and
+a 7,200-second ceiling. Comparator exited nonzero after about 357 seconds;
+its only reported milestone was challenge construction. The stored attempt
+therefore failed and the gate returned `BLOCKED` with no QualificationReceipt
+or CurrentUseBinding. This is **not** a theorem counterexample: neither
+statement comparison nor kernel checking was reached. A narrower sandboxed
+probe then identified a ProofWidgets build-target failure: Lake tried to write
+`widget/package-lock.json.hash` next to a lockfile in the read-only pinned
+dependency tree. The upstream `npm install` line was replayed from a Lake
+trace, not independently observed as a fresh installation. The next execution
+task was an auditable build-output sidecar contract that keeps all frozen
+source bytes immutable; neither making the dependency tree generally writable
+nor accepting a cached trace as proof is an acceptable shortcut.
+
+A further local cold replay on 2026-10-12 used an **earlier writable widget
+facade policy**, the same frozen source and patch closure, and a fresh
+build-work directory. The facade was external to the read-only source, but
+this was not yet the final file-only output policy. It compiled all
+8,529 Mathlib modules and the frozen challenge, then entered the OAI solution
+dependency build. At the 7,200-second Comparator wall-clock limit it had not
+completed `Nonvanishing.lean`; the process group was terminated. The receipt
+records statement identity and kernel check as **undetermined**, and the gate
+returned `UNRESOLVED` with no QualificationReceipt or current-use binding.
+The source worktree and patch closure were clean after termination. Build
+outputs were sealed separately as a content-addressed **diagnostic** cache,
+not as verification evidence. Raw receipts, logs, and cache bytes stay outside
+this repository. Local formal replay success remains **not observed**.
+
+A subsequent policy revision allowed only the `.hash` sidecar file to be
+writable, denied unlisted widget outputs, and passed a local Lake target probe.
+A second Ubuntu host independently fetched handoff commit `5d7794b`, the
+pinned source and dependency commits, and the tool sources. Its 15-check
+sandbox audit passed, and its cold replay used a separate ledger and build-work
+tree **under that final file-only policy**. At the same 7,200-second limit it
+was still compiling Mathlib: the challenge, statement comparison, and kernel
+check did not finish. Its own
+receipt and gate independently record `UNRESOLVED`, no QualificationReceipt,
+and no current-use binding. Source and patch closure remained unchanged and
+the Comparator process group was gone after termination. This is a **completed
+cross-host attempt**, not a successful full-project replay or an authenticated
+independent verifier trust domain. Hardware capacity, especially 11 GiB RAM
+and swap pressure, limited this host's cold-build throughput.
+
+The CLI now accepts the audited `--patched-closure-root` and a fresh
+`--build-work-root` for the authoritative `bwrap-v1` replay, and refuses an
+ambiguous scratch-plus-closure mode. The separate RTheta `review-candidate`
+importer is not included in this scoped replay integration. Build-stage milestones in a replay receipt
+are process-output diagnostics, never substitutes for Comparator exit status.
+
+Ordinary CI does not install Lean or run the full project. The optional real
+Lean negative smoke is disabled there with `AIGC_LITE_SKIP_REAL_LEAN=1`; its
+simulated statement-rejection companion still runs. The separately installable
+[Gate 01 casepack](../casepacks/math-003-incremental-v0/README.md) has only
+structural contract controls and installed-package inspections in CI.
+The [Gate 02 runbook](MATH_PROJECT_003_BOOTSTRAP_RUNBOOK_V0.md) requires a bounded
+host-recovery decision and separately timed authenticated stages before a real
+cache-assisted replay; this Gate 00/01 delivery does not enable that path.

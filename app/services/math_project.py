@@ -247,6 +247,33 @@ class MathProjectSliceService:
             )
             raise
         passed = observation.kernel_exit_code == 0 and observation.comparator_exit_code == 0
+        diagnostic = None
+        if not passed:
+            diagnostic = self._artifacts.create_artifact(
+                context,
+                ArtifactDraft(
+                    name="openai-math-003-replay-diagnostic.json",
+                    kind=ArtifactKind.JSON,
+                    media_type="application/json",
+                    content_text=json.dumps(
+                        {
+                            "stdout_tail": observation.comparator_stdout_tail,
+                            "stderr_tail": observation.comparator_stderr_tail,
+                            "tail_limit_bytes_per_stream": 20_000,
+                            "source": "untrusted Comparator child-process output",
+                            "qualification_use": "forbidden",
+                        },
+                        ensure_ascii=False,
+                    ),
+                    metadata={
+                        "role": "project_replay_diagnostic",
+                        "claim_revision_id": claim_id,
+                        "source_snapshot_hash": snapshot["content_hash"],
+                        "qualification_use": "forbidden",
+                    },
+                ),
+                run_id=run["id"],
+            )
         receipt_payload = {
             "contract_version": PROJECT_RECEIPT_VERSION,
             "claim_revision_id": claim_id,
@@ -272,14 +299,14 @@ class MathProjectSliceService:
                 "clean_build_exit_code": observation.clean_build_exit_code,
             },
             "kernel": {
-                "status": "passed" if observation.kernel_exit_code == 0 else "undetermined",
+                "status": "passed" if passed else "undetermined",
                 "exit_code": observation.kernel_exit_code,
                 "lean_executable_hash": observation.lean_executable_hash,
                 "lake_executable_hash": observation.lake_executable_hash,
                 "lean_version": observation.lean_version,
                 "lake_version": observation.lake_version,
                 "sorry_present": False if passed else None,
-                "axioms_permitted": passed,
+                "axioms_permitted": True if passed else None,
                 "stdout_sha256": observation.kernel_stdout_hash,
                 "stderr_sha256": observation.kernel_stderr_hash,
             },
@@ -305,6 +332,13 @@ class MathProjectSliceService:
                 "command": list(observation.command),
                 "stdout_sha256": observation.comparator_stdout_hash,
                 "stderr_sha256": observation.comparator_stderr_hash,
+            },
+            "execution_observation": {
+                "elapsed_seconds": observation.elapsed_seconds,
+                "reported_milestones": list(observation.reported_milestones),
+                "milestones_are_gate_evidence": False,
+                "diagnostic_artifact_id": diagnostic["id"] if diagnostic else None,
+                "diagnostic_artifact_hash": diagnostic["content_hash"] if diagnostic else None,
             },
             "limitations": list(observation.limitations),
         }
@@ -365,7 +399,9 @@ class MathProjectSliceService:
                 ),
                 output_digest=receipt["content_hash"],
                 run_id=run["id"],
-                artifact_ids=tuple([*artifact_ids, receipt["id"]]),
+                artifact_ids=tuple(
+                    [*artifact_ids, *([diagnostic["id"]] if diagnostic else []), receipt["id"]]
+                ),
             ),
         )
         repository.finish_run(
@@ -381,6 +417,7 @@ class MathProjectSliceService:
             "run": repository.get_run(context.workspace_id, run["id"]),
             "step": step,
             "receipt_artifact": receipt,
+            "diagnostic_artifact": diagnostic,
             "verification_attempt": attempt,
             "qualification_granted": False,
         }

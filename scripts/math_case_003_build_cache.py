@@ -1,9 +1,10 @@
 """Seal and audit case-003 compiler output without granting proof authority.
 
 Cache entries are content-addressed and bound to the pinned project, patched
-dependency closure, verifier executables, and sandbox policy. This first
-version captures cold-build output for inspection; qualified replay never
-imports or trusts a cache entry as a kernel result.
+dependency closure, verifier executables, and sandbox policy. New captures use
+v2 with an explicit sidecar inventory; existing v1 records remain readable
+without rewriting their manifests. Qualified replay never imports or trusts a
+cache entry as a kernel result.
 """
 
 from __future__ import annotations
@@ -29,6 +30,10 @@ from app.adapters.research_import.math_case_003 import PINNED_FILES, SOURCE_COMM
 
 
 def _tree(root: Path) -> dict[str, object]:
+    if root.is_symlink():
+        raise RuntimeError("Build cache tree root cannot be a symlink")
+    if not root.is_dir():
+        raise RuntimeError("Build cache tree root is not a directory")
     digest = hashlib.sha256()
     count = size = 0
     for directory, dirs, files in os.walk(root, followlinks=False):
@@ -75,12 +80,28 @@ def prepare_work(project: Path, target: Path) -> None:
     for name in names:
         (target / "project" / "packages" / name).mkdir(parents=True, exist_ok=True)
         (target / "packages" / name).mkdir(parents=True)
+    # ProofWidgets' Lake target writes a .hash file beside its pinned lockfile.
+    # The facade itself is read-only in the guest; only its pre-created .hash
+    # file is rebound writable. Never copy source bytes into placeholders.
+    if "proofwidgets" in names:
+        widget = target / "sidecars" / "proofwidgets" / "widget"
+        widget.mkdir(parents=True)
+        for name in ("js", "penrose", "src"):
+            (widget / name).mkdir()
+        for name in (
+            "package-lock.json", "package-lock.json.trace", "package.json",
+            "rollup.config.js", "tsconfig.json", "package-lock.json.hash",
+        ):
+            (widget / name).touch()
 
 
 def _outputs(project: Path, root: Path) -> dict[str, object]:
     names = [item["name"] for item in _package_manifest(project)]
-    if (root / "project").is_symlink() or (root / "packages").is_symlink():
+    if any((root / name).is_symlink() for name in ("project", "packages", "sidecars")):
         raise RuntimeError("Build work paths cannot be symlinks")
+    sidecars = root / "sidecars"
+    if sidecars.exists() and not sidecars.is_dir():
+        raise RuntimeError("Build work sidecars path is not a directory")
     if any((root / "packages" / name).is_symlink() or
            not (root / "packages" / name).is_dir() for name in names):
         raise RuntimeError("Build work package path is not a directory")
@@ -89,6 +110,7 @@ def _outputs(project: Path, root: Path) -> dict[str, object]:
     return {
         "project": _tree(root / "project"),
         "packages": {name: _tree(root / "packages" / name) for name in names},
+        "sidecars": _tree(sidecars) if sidecars.is_dir() else None,
     }
 
 
@@ -107,7 +129,7 @@ def capture(
     if store.is_symlink() or work.is_symlink() or (work / "manifest.json").exists():
         raise RuntimeError("Unsafe or previously sealed build work")
     manifest = {
-        "contract_version": "math-project.build-cache.v1",
+        "contract_version": "math-project.build-cache.v2",
         "environment": _environment(project, closure, binaries, policy_sha256),
         "outputs": _outputs(project, work),
         "qualification_use": "forbidden",
@@ -135,17 +157,35 @@ def verify(
     manifest = json.loads(raw)
     if raw != _canonical(manifest) + b"\n" or hashlib.sha256(_canonical(manifest)).hexdigest() != entry.name:
         raise RuntimeError("Build cache address or manifest differs")
-    if manifest.get("contract_version") != "math-project.build-cache.v1" or manifest.get("qualification_use") != "forbidden":
+    version = manifest.get("contract_version")
+    if version not in ("math-project.build-cache.v1", "math-project.build-cache.v2") or manifest.get("qualification_use") != "forbidden":
         raise RuntimeError("Unsupported build cache contract")
     if manifest.get("environment") != _environment(project, closure, binaries, policy_sha256):
         raise RuntimeError("Build cache environment changed")
-    if manifest.get("outputs") != _outputs(project, entry):
+    outputs = _outputs(project, entry)
+    recorded_outputs = manifest.get("outputs")
+    # Pre-sidecar v1 records omit the key; the transition v1 shape includes it.
+    # Only omit it from the comparison when no sidecar tree actually exists.
+    if (version == "math-project.build-cache.v1" and isinstance(recorded_outputs, dict)
+            and "sidecars" not in recorded_outputs and outputs["sidecars"] is None):
+        outputs.pop("sidecars")
+    if recorded_outputs != outputs:
         raise RuntimeError("Build cache bytes changed")
-    if {path.name for path in entry.iterdir()} != {"manifest.json", "project", "packages"}:
+    expected_entries = {"manifest.json", "project", "packages"}
+    if outputs.get("sidecars") is not None:
+        expected_entries.add("sidecars")
+    if {path.name for path in entry.iterdir()} != expected_entries:
         raise RuntimeError("Unexpected build cache entry")
-    return {"cache_sha256": entry.name, "file_count": sum(
-        item["file_count"] for item in [manifest["outputs"]["project"], *manifest["outputs"]["packages"].values()]
-    ), "qualification_use": "forbidden"}
+    output_trees = [
+        outputs["project"], *outputs["packages"].values()
+    ]
+    if outputs.get("sidecars") is not None:
+        output_trees.append(outputs["sidecars"])
+    return {
+        "cache_sha256": entry.name,
+        "file_count": sum(item["file_count"] for item in output_trees),
+        "qualification_use": "forbidden",
+    }
 
 
 def main() -> int:

@@ -1,0 +1,130 @@
+{
+  "contract_version": "math-003.incremental-qualification.v0",
+  "state": "contract_only",
+  "authority_effect": "none",
+  "host_seam": {
+    "input": "Explicitly exported immutable Artifact/Attempt/Receipt payloads with externally supplied trust roots",
+    "output": "Candidate domain contract/impact reports stored through existing ArtifactService only after byte comparison",
+    "automatic_registration": false,
+    "core_schema_changes": false,
+    "cache_consumption_implemented": false,
+    "execution_receipt_verifier_implemented": false,
+    "existing_cold_profile": "math.formal.project.v2",
+    "existing_cold_policy": "math.formal.project.policy.v2",
+    "existing_cold_profile_sha256": "a84d5c7927271684255120a128c9873d28b0b7c0c5706f29583a1ee9248c17bb",
+    "reserved_cache_profile": "math.formal.project.cache-assisted.v0",
+    "reserved_cache_policy": "math.formal.project.cache-assisted.policy.v0"
+  },
+  "subject": {
+    "source_repository": "openai/math",
+    "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+    "claim_key": "OAI-MATH-003-ZETA-7-8",
+    "declaration": "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re",
+    "source_file_count": 31,
+    "source_inventory_sha256": "7043b5de8c25ff88c1ddc71846974d3afce51706b7afb064726ce1b68b76cdc5",
+    "source_inventory_canonicalization": "UTF-8 JSON, sorted keys, compact separators, ensure_ascii=false",
+    "source_handoff": "math-003.replay-handoff.v1",
+    "lean_lake_version": "4.34.1",
+    "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "permitted_axioms": "Exactly the frozen Comparator configuration; no sorry or additional axioms",
+    "semantic_review": "Exact paper-to-Challenge scope, quantifiers, strict threshold, definitions and s=1 pole convention; non-model review"
+  },
+  "identities": {
+    "canonicalization": "UTF-8 JSON, sorted keys, compact separators, ensure_ascii=false, allow_nan=false",
+    "hash": "SHA-256",
+    "domain_prefix": "aigc-lite.math-003.incremental.v0\n",
+    "graph_order": "Sort nodes by id and edges by source,target,relation; duplicate ids/edges and cycles are errors",
+    "external_pins": "Expected contract, graph, correspondence, source, verifier, environment and policy identities come from the approved invocation, not the candidate payload",
+    "request_identity": "The complete approved execution request, including budgets, purpose, requested coverage, nonce and policy, is hashed; resource changes do not change the mathematical ClaimRevision identity",
+    "maximum_graph_nodes": 2048,
+    "maximum_graph_edges": 8192
+  },
+  "graphs": {
+    "semantic": {
+      "version": "math-003.semantic-graph.v0",
+      "node_kinds": ["definition", "hypothesis", "observation_contract", "proof_obligation", "claim", "current_use_binding"],
+      "relations": ["requires", "supports", "consumes"]
+    },
+    "build": {
+      "version": "math-003.build-graph.v0",
+      "node_kinds": ["source_file", "toolchain", "lockfile", "build_parameter", "compiled_artifact", "proof_export", "checker", "policy", "attempt", "verification_receipt"],
+      "relations": ["requires", "builds", "exports", "checks", "produces"]
+    }
+  },
+  "correspondence": {
+    "version": "math-003.correspondence.v0",
+    "subject_claim_count": 1,
+    "required_semantic_kinds": ["claim", "proof_obligation"],
+    "binding_fields": ["semantic_node_id", "build_node_ids", "declaration", "elaborated_statement_sha256", "definition_context_sha256", "assumptions_sha256", "mapping_evidence_sha256"],
+    "scope": "Structural identity and reference consistency only; does not prove completeness, semantic equivalence or reviewer authenticity"
+  },
+  "levels": {
+    "research": "L0",
+    "qualification": "L3",
+    "release": "L4"
+  },
+  "change_rules": {
+    "metadata": {"dirty_graphs": [], "research_level": "L0", "semantic_alignment_recheck": false},
+    "proof_source": {"dirty_graphs": ["build"], "research_level": "L1", "semantic_alignment_recheck": false},
+    "definition_or_observation": {"dirty_graphs": ["semantic", "build"], "research_level": "L1", "semantic_alignment_recheck": true},
+    "build_environment": {"dirty_graphs": ["build"], "research_level": "L1", "semantic_alignment_recheck": true},
+    "verifier_or_policy": {"dirty_graphs": ["build"], "research_level": "L1", "semantic_alignment_recheck": true},
+    "unknown": {"dirty_graphs": ["semantic", "build"], "research_level": "L1", "semantic_alignment_recheck": true}
+  },
+  "reuse": {
+    "default": "not_evaluated",
+    "proof_source_condition": "Only classify a change as proof_source after checking unchanged elaborated statement, definition context and assumptions against current mapping evidence",
+    "unclassified_changes": "unknown",
+    "omission_basis": "Current independently checked exact prior evidence, complete affected closure and an approved per-obligation reuse rule",
+    "reference_oracle": "Only on declared acceptance fixtures; never required on every ordinary query",
+    "historical_result": "Preserve a completed result and its identity when later evidence fails; withhold new current eligibility"
+  },
+  "cache": {
+    "reserved_manifest_version": "math-003.dependency-cache.v0",
+    "reserved_admission_version": "math-003.cache-admission.v0",
+    "diagnostic_formats_not_admissible": ["math-project.build-cache.v1", "math-project.build-cache.v2"],
+    "production_basis": "Fresh deployer-controlled dependency-only build using a reviewed pinned recipe and source view that excludes Challenge/Solution source and outputs, before any untrusted Solution execution",
+    "permitted_content": "Exact inventoried dependency compiler outputs only; no Challenge/Solution output, source, caller-chosen plugin or verifier replacement",
+    "required_bindings": ["source_inventory_sha256", "patched_closure_sha256", "build_graph_sha256", "toolchain_environment_sha256", "producer_policy_sha256", "producer_receipt_sha256", "output_inventory_sha256", "approved_consumer_policy_sha256"],
+    "inventory": "Complete normalized relative paths, file kind, size, executable bit and SHA-256; reject links, special files, path aliases and unlisted files",
+    "producer_authentication": "Consumer independently verifies an approved executor/issuer and approved production invocation from a trust root outside the cache",
+    "consumption": "Verify and consume the same protected read-only snapshot in a namespace inaccessible to Solution writes; rehashing a mutable pathname is insufficient",
+    "relabeling": "A coherent manifest/key rewrite or retrospective signature cannot admit historical diagnostic output"
+  },
+  "execution": {
+    "reserved_receipt_version": "math-003.execution-stage.v0",
+    "required_stage_order": ["cache_snapshot", "challenge_build_export", "challenge_freeze", "solution_build_export", "statement_axiom_kernel_check", "seal_evidence"],
+    "stage_binding_fields": ["contract_sha256", "request_sha256", "subject_sha256", "semantic_graph_sha256", "build_graph_sha256", "correspondence_sha256", "run_id", "invocation_nonce", "stage_id", "sequence", "predecessor_receipt_sha256", "executor_identity", "executable_environment_sha256", "actual_policy_sha256", "input_inventory_sha256", "output_inventory_sha256", "exit_or_abort", "started_at", "finished_at", "cleanup_observation"],
+    "ordering": "Approved executor controls admission to each stage; immutable Challenge export receipt must exist before Solution launch",
+    "isolation": "Linux; no network/host home; pinned sources/tools read-only; separate Challenge and Solution writable outputs; Solution cannot modify prior exports, dependencies, cache, policy or verifier",
+    "authenticity": "Verify issuer and actual invocation against externally approved executor configuration; a worker-supplied hash chain, timestamp or status is not execution evidence",
+    "remote_boundary": "Authenticated issuer, invocation nonce and replay prevention in addition to local containment",
+    "diagnostics": "Comparator stdout milestones and diagnostic tails never establish a stage pass",
+    "failure": "Missing/mismatched evidence is unresolved; verified contradiction/rejection remains rejection; timeout/cancellation kills and reaps the owned process group"
+  },
+  "resources": {
+    "reference_default_wall_seconds": 3600,
+    "maximum_wall_seconds": 7200,
+    "required_positive_integer_fields": ["wall_seconds", "memory_bytes", "scratch_bytes", "cpu_count", "max_processes", "output_bytes"],
+    "admission": "Approved invocation fixes resource limits and observed available host capacity before execution; absent or insufficient resources refuse launch",
+    "bootstrap_budget": "Separately declared finite budget and cost; never hidden in cache-hit latency",
+    "deadline": "One end-to-end query deadline includes identity/cache checks, stages and Gate work; do not reset a full budget at each stage",
+    "historical_budget": "Do not rewrite old request/receipt identities or turn an incomplete run into a pass by extending it"
+  },
+  "acceptance": {
+    "formal_replay": ["exact_subject_and_source", "pinned_approved_environment", "authenticated_cache_production_and_snapshot", "authenticated_challenge_first_execution", "actual_statement_axiom_kernel_pass"],
+    "qualification_additional": ["checked_graph_correspondence_and_current_closure", "exact_non_model_semantic_alignment", "registered_reviewed_profile_and_policy", "existing_deterministic_gate"],
+    "current_profile_compatible": false,
+    "current_cache_admission": "not_implemented",
+    "qualification": "not_requested",
+    "current_use": "not_requested",
+    "authorization": "not_requested"
+  },
+  "operational_negative_controls": [
+    "diagnostic_cache_relabel", "coherently_rehashed_poisoned_output", "unlisted_or_aliased_file",
+    "mutable_snapshot_after_check", "unapproved_executor_or_policy", "foreign_run_or_replayed_nonce",
+    "solution_before_challenge_freeze", "solution_overwrites_challenge", "stdout_only_stage_pass",
+    "per_stage_budget_reset", "failed_cleanup", "stale_or_wrong_subject_alignment",
+    "lower_level_promoted_to_qualification", "completed_result_erased_by_evidence_failure"
+  ]
+}
