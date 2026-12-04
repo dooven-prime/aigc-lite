@@ -5,11 +5,12 @@ An offline, restricted next experiment. It preserves the
 [executed v1 pilot](../conversation-slice-v1/PILOT_NOTES_2026-12-03.md), without
 changing their labels, prompts, observations or source identities.
 
-The guiding principle is conditional: if the original ledger remains intact,
-addressable and verifiably retrievable, a task-relative view can defer the cost
-of recovering distinctions. The view itself really can lose distinctions.
-Deleting the archive does not defer that cost: it can make recovery impossible.
-Hashes locate/check source; they cannot reconstruct missing source bytes.
+The original archive is authoritative and cannot be replaced by a slice.
+Build the working view for the declared task, with its source binding.
+When the view lacks required evidence, restore it from the approved original
+and check coverage again. If source, reviewed support or budget is unavailable,
+withhold the answer rather than filling the gap. A hash can bind source bytes
+but cannot reconstruct them.
 
 ## Three Different Evidence States
 
@@ -144,12 +145,25 @@ the original JSON objects and external expected identities explicitly. Returned
 objects are candidate data, not authorization to execute a tool or call a model.
 Ordinary CI and installed-package smokes run only offline controls.
 
-## Further Witness Families
+## Research Boundary
 
-The [follow-up witness matrix](WITNESS_MATRIX.md) separates revision invalidation,
-constraint conflict, history-order sensitivity and cross-branch dependencies.
-It proposes a shared experiment record, not an implemented extension or a common
-semantic theorem. A [source-only finite revision witness](research/README.md)
-now tests one restricted partial transport against full event replay. This is
-separate from the v2 runtime protocol; the other proposed witness families and
-new model comparisons have not been run.
+The standalone order, summary-composition, observer-quotient and finite
+revision-transport studies are maintained in
+[RIME](https://github.com/dooven-prime/rime-lite), under
+`experiments/exploratory/history_context_algebra`. The installed slice
+uses its own source checks, task registry, coverage gate and restoration
+protocol; it does not import that research or require a product on
+independently computed conversation summaries.
+
+The [pre-move revision fixture and research notes](https://github.com/dooven-prime/aigc-lite/tree/acaac46952b33a003704b91b4f5379d14db7d5e2/casepacks/conversation-slice-v2/research)
+remain available at their historical commit. The
+[original witness plan](https://github.com/dooven-prime/aigc-lite/blob/acaac46952b33a003704b91b4f5379d14db7d5e2/casepacks/conversation-slice-v2/WITNESS_MATRIX.md)
+is retained there too. Later order/composition research began as additional
+local sources; it is not attributed to that committed snapshot. The RIME
+directory identifies the research owner, not a newly released application
+dependency.
+
+New capabilities are deferred until a consumer contract fixes observations,
+allowed operations, source/dependency versions, restoration/refusal conditions
+and acceptance witnesses. This ownership cleanup changes no installed
+execution behavior or release version.
