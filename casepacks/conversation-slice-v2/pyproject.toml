@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aigc-lite-conversation-slice-refinement"
+version = "0.1.0.dev0"
+description = "Offline three-label evidence and contract-driven history restoration controls"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["aigc-lite-conversation-slice-experiments==0.1.0.dev0"]
+
+[project.scripts]
+aigc-lite-slice-refine = "aigc_lite_casepacks.conversation_slice_v2.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aigc_lite_casepacks*"]
+namespaces = true

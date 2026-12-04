@@ -36,6 +36,44 @@ jobs:
       - run: python -m pytest -q casepacks/external-math-alignment-pilot-001/tests
       - run: python -m ruff check casepacks/external-math-alignment-pilot-001/src casepacks/external-math-alignment-pilot-001/tests
       - run: python -m compileall -q casepacks/external-math-alignment-pilot-001/src
+  conversation-slice-casepack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ./casepacks/conversation-slice-v0 pytest ruff
+      - run: python -m pytest -q casepacks/conversation-slice-v0/tests
+      - run: python -m ruff check casepacks/conversation-slice-v0
+      - run: python -m compileall -q casepacks/conversation-slice-v0/src
+      - name: Inspect installed slice engine outside checkout
+        working-directory: ${{ runner.temp }}
+        run: python -I "${{ github.workspace }}/casepacks/conversation-slice-v0/smoke_installed.py"
+      - name: Inspect optimized installed slice engine
+        working-directory: ${{ runner.temp }}
+        run: python -I -O "${{ github.workspace }}/casepacks/conversation-slice-v0/smoke_installed.py"
+      - run: python -m pip install "./casepacks/conversation-slice-v1[model]"
+      - run: python -m pytest -q casepacks/conversation-slice-v1/tests
+      - run: python -m ruff check casepacks/conversation-slice-v1
+      - run: python -m compileall -q casepacks/conversation-slice-v1/src
+      - name: Inspect installed experiment controls without model calls
+        working-directory: ${{ runner.temp }}
+        run: python -I "${{ github.workspace }}/casepacks/conversation-slice-v1/smoke_installed.py"
+      - name: Inspect optimized installed experiment controls
+        working-directory: ${{ runner.temp }}
+        run: python -I -O "${{ github.workspace }}/casepacks/conversation-slice-v1/smoke_installed.py"
+      - run: python -m pip install ./casepacks/conversation-slice-v2
+      - run: python -m pytest -q casepacks/conversation-slice-v2/tests
+      - run: python -m ruff check casepacks/conversation-slice-v2
+      - run: python -m compileall -q casepacks/conversation-slice-v2/src
+      - name: Inspect installed refinement controls without model calls
+        working-directory: ${{ runner.temp }}
+        run: python -I "${{ github.workspace }}/casepacks/conversation-slice-v2/smoke_installed.py"
+      - name: Inspect optimized installed refinement controls
+        working-directory: ${{ runner.temp }}
+        run: python -I -O "${{ github.workspace }}/casepacks/conversation-slice-v2/smoke_installed.py"
   frontend:
     runs-on: ubuntu-latest
     defaults:

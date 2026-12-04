@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aigc-lite-conversation-slice-casepack"
+version = "0.1.0.dev0"
+description = "Offline source-bound typed conversation slicing experiment"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+aigc-lite-slice = "aigc_lite_casepacks.conversation_slice_v0.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aigc_lite_casepacks*"]
+namespaces = true
